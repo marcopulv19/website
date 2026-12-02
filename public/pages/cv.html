@@ -15,10 +15,10 @@
         --light-gray: #e6e1dc;
         --panel-cream: #fffdfb;
         --panel-rose: #f4e8dc;
-        --link: #71805c;
-        --link-hover: #566646;
+        --link: #566646;
+        --link-hover: #41443a;
         --text: #222222;
-        --muted: #8a837d;
+        --muted: #6d6660;
         --shadow: rgba(45, 43, 36, 0.08);
       }
 
@@ -107,7 +107,7 @@
 
       .resume-intro h1 {
         margin: 0;
-        font-size: clamp(1.4rem, 5vw, 2rem);
+        font-size: clamp(2.2rem, 3vw, 3rem);
         line-height: 1.15;
         letter-spacing: 0.04em;
         color: var(--navy);
@@ -116,7 +116,7 @@
 
       .resume-intro h2 {
         margin: 0;
-        font-size: clamp(1rem, 3.3vw, 1.3rem);
+        font-size: clamp(1.3rem, 1.6vw, 1.6rem);
         font-weight: 700;
         color: var(--navy);
         letter-spacing: 0.06em;
@@ -203,7 +203,7 @@
         content: "";
         width: 0.55rem;
         height: 0.55rem;
-        margin-left: auto;
+        order: -1;
         border-right: 1px solid var(--muted);
         border-bottom: 1px solid var(--muted);
         transform: rotate(45deg);
@@ -282,12 +282,19 @@
       .profile-list a,
       .content a {
         color: var(--link);
-        text-decoration: none;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
       }
 
       .profile-list a:hover,
       .content a:hover {
         color: var(--link-hover);
+      }
+
+      a:focus-visible,
+      summary.section-heading:focus-visible {
+        outline: 2px solid var(--link);
+        outline-offset: 2px;
       }
 
       .compact-list .language-name {
@@ -299,7 +306,7 @@
         text-align: left;
       }
 
-      .compact-list .language-rating {
+      .compact-list .language-level {
         min-width: 7.5rem;
         color: var(--muted);
         text-align: right;
@@ -377,7 +384,7 @@
       .panel p,
       .entry p,
       .entry li {
-        font-size: 1.33rem;
+        font-size: 1.4rem;
       }
 
       .entry {
@@ -409,7 +416,7 @@
       }
 
       .year {
-        font-size: 1.25rem;
+        font-size: 1.3rem;
         color: var(--muted);
         font-weight: 700;
         letter-spacing: 0.02em;
@@ -439,7 +446,7 @@
       .other-experience-list li {
         margin: 0;
         color: #5f5a55;
-        font-size: 1.2rem;
+        font-size: 1.33rem;
       }
 
       .other-experience-list li.other-experience-featured {
@@ -454,7 +461,7 @@
 
       .certification-list li {
         margin-bottom: 0.45rem;
-        font-size: 1.33rem;
+        font-size: 1.4rem;
       }
 
       @media (max-width: 900px) {
@@ -508,6 +515,79 @@
           padding-right: 0.8rem;
         }
       }
+
+      @media print {
+        @page {
+          margin: 12mm;
+        }
+
+        body {
+          background: #fff;
+          color: #111;
+          line-height: 1.35;
+        }
+
+        .page-shell {
+          min-height: 0;
+          padding: 0;
+        }
+
+        .resume-layout {
+          display: block;
+          max-width: none;
+          border: 0;
+          box-shadow: none;
+        }
+
+        .portrait-card {
+          display: none;
+        }
+
+        .sidebar {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          border: 0;
+        }
+
+        .content,
+        .sidebar,
+        .resume-intro,
+        .panel,
+        .card,
+        .section-heading,
+        .entry-header {
+          background: #fff;
+          box-shadow: none;
+        }
+
+        .panel,
+        .card {
+          border-color: #aaa;
+        }
+
+        summary.section-heading {
+          cursor: default;
+        }
+
+        summary.section-heading::after {
+          display: none;
+        }
+
+        details:not([open]) > :not(summary) {
+          display: block !important;
+        }
+
+        details:not([open]) > summary.section-heading {
+          margin-bottom: 0.5rem;
+        }
+
+        .entry-header {
+          break-after: avoid;
+        }
+
+        .certification-list li {
+          break-inside: avoid;
+        }
+      }
     </style>
     <link rel="icon" type="image/svg+xml" href="/embeds/icon.svg" />
   </head>
@@ -521,8 +601,8 @@
         </section>
 
         <header class="resume-intro">
-          <h1>MARCO PULVIRENTI</h1>
-          <h2>AUTOMATION ENGINEER</h2>
+          <h1>Marco Pulvirenti</h1>
+          <h2>Automation Engineer</h2>
         </header>
 
         <aside class="sidebar">
@@ -530,7 +610,7 @@
           <section class="card info-card">
             <div class="section-heading">
               <svg class="section-icon section-icon--profile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3" /><path d="M5 21a7 7 0 0 1 14 0" /></svg>
-              <h3>PROFILE</h3>
+              <h3>Contact</h3>
             </div>
             <ul class="profile-list">
               <li>
@@ -539,7 +619,7 @@
               </li>
               <li>
                 <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 11h18" /></svg>
-                <span><strong>Date of birth:</strong> 18/09/1995</span>
+                <span><strong>Date of birth:</strong> 18 Sep 1995</span>
               </li>
               <li>
                 <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" /></svg>
@@ -547,7 +627,7 @@
               </li>
               <li>
                 <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-                <span><strong>E-mail:</strong> <a href="mailto:inbox@marcopulv.com">inbox@marcopulv.com</a></span>
+                <span><strong>Email:</strong> <a href="mailto:inbox@marcopulv.com">inbox@marcopulv.com</a></span>
               </li>
               <li>
                 <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>
@@ -559,13 +639,13 @@
           <section class="card info-card">
             <div class="section-heading">
               <svg class="section-icon section-icon--languages" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>
-              <h3>LANGUAGES</h3>
+              <h3>Languages</h3>
             </div>
             <ul class="compact-list">
-              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>Italian</span><span class="language-rating" aria-label="5 out of 5">★★★★★</span></li>
-              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>English</span><span class="language-rating" aria-label="3.5 out of 5">★★★⯨☆</span></li>
-              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>French</span><span class="language-rating" aria-label="0.5 out of 5">⯨☆☆☆☆</span></li>
-              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>Spanish</span><span class="language-rating" aria-label="0.5 out of 5">⯨☆☆☆☆</span></li>
+              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>Italian</span><span class="language-level">Native</span></li>
+              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>English</span><span class="language-level">B2</span></li>
+              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>French</span><span class="language-level">A1</span></li>
+              <li><span class="language-name"><svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" /></svg>Spanish</span><span class="language-level">A1</span></li>
             </ul>
           </section>
 
@@ -575,21 +655,22 @@
           <details class="panel" open>
             <summary class="section-heading">
               <svg class="section-icon section-icon--employment" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></svg>
-              <h3>EMPLOYMENTS</h3>
+              <h3>Work Experience</h3>
             </summary>
 
             <article class="entry">
               <div class="entry-header">
-                <span class="year">2026-Present</span>
-                <h4>Automation Engineer, "IMA Life, via SIA Srl" (Bologna)</h4>
+                <span class="year">2026–Present</span>
+                <h4>Automation Engineer — IMA Life (via SIA Srl), Bologna</h4>
               </div>
               <ul>
                 <li><strong>Responsibilities:</strong>
                   <ul>
-                    <li>Troubleshooting, customizing and modifying PLC software and hardware from post-FAT through SAT, IQ, OQ, and PQ.</li>
-                    <li>Maintaining test benches and simulation setups for software verification and troubleshooting.</li>
-                    <li>Providing prompt remote and on-site customer support to restore production on lines and machines.</li>
-                    <li>Communicating with SCADA, Electrical, Mechanical, Validation, Service, and Customer teams.</li>
+                    <li>Troubleshoot, customize, and modify PLC software and hardware from post-FAT through SAT, IQ, OQ, and PQ.</li>
+                    <li>Maintain test benches and simulation setups for software verification and troubleshooting.</li>
+                    <li>Support production equipment remotely and on site for 25 customers, troubleshooting issues to help restore operation.</li>
+                    <li>Work with SCADA, electrical, mechanical, validation, service, and customer teams.</li>
+                    <li>Build and maintain team documentation and a personal knowledge base to capture technical know-how and SOPs.</li>
                   </ul>
                 </li>
                 <li><strong>Machines:</strong> <a href="https://imagroup.com/machines/isolator-system/" target="_blank" rel="noreferrer">Isolators</a>, <a href="https://imagroup.com/machines/flexible-loading-systems/" target="_blank" rel="noreferrer">Flexible Loading Systems</a>, <a href="https://imagroup.com/machines/alu-series/" target="_blank" rel="noreferrer">ALU</a>, <a href="https://imagroup.com/machines/cip-sip/" target="_blank" rel="noreferrer">CIP-SIP</a>, <a href="https://imagroup.com/machines/smart-series/" target="_blank" rel="noreferrer">Smart</a>, and <a href="https://imagroup.com/machines/flexifill-series/" target="_blank" rel="noreferrer">Flexifill</a>.</li>
@@ -601,22 +682,20 @@
                     <li><strong>Microsoft &amp; Enterprise:</strong> Outlook, Calendar, Teams, To Do, Loop, OneNote, Word, Excel, Whiteboard, PowerToys, PowerShell, Copilot, SharePoint, OneDrive, PLM Enterprise.</li>
                   </ul>
                 </li>
-                <li><strong>Methodologies:</strong> 5S, PARA, CODE, GTD, 6W1H, Progressive Summarization.</li>
-                <li><strong>Technologies:</strong> Mealy Machines, HFSM, M2M, 3WH.</li>
-                <li><strong>Customers:</strong> Lonza, Pfizer, Ipsen, Libbs, NextPharma, Sanofi, Blau, Curia, Deva, Jeanmarie, Polfa, Uniao, Valdepharm, American Regent, Patheon, Jubilant, ACS Dobfar, Celltechna, Organon, Zoetis, Thermo Fisher, AstraZeneca, BSP, Daewoong, Merck.</li>
+                <li><strong>Methodologies:</strong> 5S, PARA, CODE. <strong>Technologies:</strong> Mealy Machines, HFSM, M2M, 3WH.</li>
               </ul>
             </article>
 
             <article class="entry">
               <div class="entry-header">
-                <span class="year">2024-2025</span>
-                <h4>Software Engineer, "Biesse Sistemi, via UMANA Spa" (Ravenna)</h4>
+                <span class="year">2024–2025</span>
+                <h4>Software Engineer — Biesse Sistemi (via UMANA Spa), Ravenna</h4>
               </div>
               <ul>
-                <li><strong>Responsibilities:</strong> Engineered and developed PLC and HMI software from URS through FAT.</li>
+                <li><strong>Responsibilities:</strong> Developed PLC and HMI software from URS through FAT.</li>
                 <li><strong>Projects:</strong>
                 <ul>
-                  <li><strong>Molino Spadoni:</strong> Retrofitted a batch production line using a KEYENCE VS Series camera and MQTT.</li>
+                  <li><strong>Molino Spadoni:</strong> Retrofitted a batch production line using a KEYENCE VS Series camera, Node-RED, and MQTT.</li>
                   <li><strong>Maccaferri:</strong> Reengineered the PLC software of a <a href="https://www.maccaferri.com/products/netting" target="_blank" rel="noreferrer">double-twist bunching machine</a> using an Eaton easyE4 controller and CODESYS.</li>
                   <li><strong>Cefla:</strong> Migrated the HMI from WinCC to FactoryTalk Optix for the <a href="https://www.ceflafinishing.com/en/products/smartcoater-pro" target="_blank" rel="noreferrer">Smartcoater PRO machine</a>.</li>
                   <li><strong>Bedeschi:</strong> Revamped the PLC software of <a href="https://www.bedeschi.com/2022/08/bedeschi-mobile-eco-hopper-being-tested/" target="_blank" rel="noreferrer">mobile eco-hoppers</a> in TIA Portal 18, integrating ABB ACS580 drives to transition from binary to wheel-oriented control.</li>
@@ -628,17 +707,17 @@
 
             <article class="entry other-experiences">
               <div class="entry-header">
-                <span class="year">2014-2024</span>
-                <h4>Previous Employments</h4>
+                <span class="year">2014–2024</span>
+                <h4>Previous Experience</h4>
               </div>
               <ul class="other-experience-list">
-                <li class="other-experience-featured"><strong>2023 — Automation Operator, "Laundromat" (Gaeta):</strong> Operating and maintaining automated systems in the largest laundry plant in the province.</li>
-                <li class="other-experience-featured"><strong>2016-2018 — Cadet Engineer, "Corsica Ferries":</strong> Maintaining marine engines and auxiliary systems through monitoring, preventive maintenance, and repairs. Supported critical maneuvers, operated marine automation systems, and participated in safety drills.</li>
-                <li>Functional Fitness Trainer, "Medical Postural Gym" (Formia)</li>
-                <li>Waiter, "Rendez Vous" (Gaeta)</li>
-                <li>Crew Member, "McDonald’s" (Formia)</li>
-                <li>Commis, "Sorelle Cannolicchio" (Gaeta)</li>
-                <li>Computer Technician, "Freelance"</li>
+                <li class="other-experience-featured"><strong>2023 — Automation Operator, Laundromat, Gaeta:</strong> Operated and maintained automated systems in the largest laundry plant in the province.</li>
+                <li class="other-experience-featured"><strong>2016–2018 — Cadet Engineer, Corsica Ferries:</strong> Maintained marine engines and auxiliary systems through monitoring, preventive maintenance, and repairs; supported critical maneuvers, operated marine automation systems, and participated in safety drills.</li>
+                <li>Functional Fitness Trainer — Medical Postural Gym, Formia</li>
+                <li>Waiter — Rendez Vous, Gaeta</li>
+                <li>Crew Member — McDonald’s, Formia</li>
+                <li>Commis — Sorelle Cannolicchio, Gaeta</li>
+                <li>Computer Technician — Freelance</li>
               </ul>
             </article>
           </details>
@@ -646,42 +725,42 @@
           <details class="panel" open>
             <summary class="section-heading">
               <svg class="section-icon section-icon--education" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 10-6 10 6-10 6zM6 12v5c3 2 9 2 12 0v-5M22 10v6" /></svg>
-              <h3>EDUCATION</h3>
+              <h3>Education</h3>
             </summary>
 
             <article class="entry">
               <div class="entry-header">
-                <span class="year">2018-Present</span>
-                <h4><a href="/assets/university-exams.pdf" target="_blank" rel="noreferrer">Bachelor’s Degree in Computer Engineering &amp; Automation, "Sapienza" (Rome)</a></h4>
+                <span class="year">2018–Present</span>
+                <h4><a href="/assets/university-exams.pdf" target="_blank" rel="noreferrer">Bachelor’s degree in Computer Engineering &amp; Automation — Sapienza, Rome</a></h4>
               </div>
-              <p>102/180 ECTS. Average: 26.88/30.</p>
+              <p>102 of 180 ECTS completed; average grade: 26.88/30.</p>
               <ul>
                 <li><strong><a href="/assets/tank-level.pdf" target="_blank" rel="noreferrer">Tank Level Control</a>:</strong> Coded and tuned an Arduino-based controller with two PID feedback loops: the outer loop measured tank level and generated a valve-aperture request; the inner loop used that request to regulate DC motor current and position a valve mechanically coupled to the motor (9 ECTS).</li>
-                <li><strong><a href="/assets/tlc-homework-1.docx" target="_blank" rel="noreferrer">LAN Design and Simulation</a>:</strong> Network structure and interface designed and simulated using Kathará (12 ECTS).</li>
+                <li><strong><a href="/assets/tlc-homework-1.docx" target="_blank" rel="noreferrer">LAN Design and Simulation</a>:</strong> Designed and simulated a network structure and interface using Kathará (12 ECTS).</li>
               </ul>
             </article>
 
             <article class="entry">
               <div class="entry-header">
-                <span class="year">2009-2014</span>
-                <h4>Technical Diploma in Marine Equipment and Installations, "Giovanni Caboto" (Gaeta)</h4>
+                <span class="year">2009–2014</span>
+                <h4>Technical Diploma in Marine Equipment and Installations — Giovanni Caboto, Gaeta</h4>
               </div>
-              <p>Thesis: "Mass Society and Technological Innovations".</p>
+              <p>Thesis: <a href="/assets/mass-society-and-technological-innovations.ppsx" target="_blank" rel="noreferrer">Mass Society and Technological Innovations</a>.</p>
             </article>
           </details>
 
-          <details class="panel">
+          <details class="panel" open>
             <summary class="section-heading">
               <svg class="section-icon section-icon--additional" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="m9 14-1 8 4-2 4 2-1-8M9.5 9l1.7 1.7L14.5 7" /></svg>
-              <h3>CERTIFICATIONS</h3>
+              <h3>Certifications</h3>
             </summary>
 
             <ul class="certification-list">
               <li><strong>2026 —</strong> Rockwell ControlLogix (24 hours).</li>
-              <li><strong>2025 —</strong> PLC Programming with CODESYS</li>
-              <li><strong>2024-2025 — Professional Courses, "Biesse Sistemi" (Ravenna):</strong> Industrial Automation Technician, Work Phases, General &amp; Specific Safety Training, Working at Height, Electrical Operator PES/PAV/PEI.</li>
-              <li><strong>2021 —</strong> <a href="/assets/java-full-stack-developer.pdf" target="_blank" rel="noreferrer">Java Full Stack Developer Course, "Skill Factory"</a>.</li>
-              <li><strong>2021 —</strong> <a href="/assets/cybersecurity-academy.pdf" target="_blank" rel="noreferrer">Cybersecurity Academy, "CyberCamp"</a>.</li>
+              <li><strong>2025 —</strong> PLC Programming with CODESYS.</li>
+              <li><strong>2024–2025 — Professional courses, Biesse Sistemi (Ravenna):</strong> Industrial Automation Technician, Work Phases, General and Specific Safety Training, Working at Height, Electrical Operator PES/PAV/PEI.</li>
+              <li><strong>2021 —</strong> <a href="/assets/java-full-stack-developer.pdf" target="_blank" rel="noreferrer">Java Full Stack Developer Course, Skill Factory</a>.</li>
+              <li><strong>2021 —</strong> <a href="/assets/cybersecurity-academy.pdf" target="_blank" rel="noreferrer">Cybersecurity Academy, CyberCamp</a>.</li>
             </ul>
           </details>
         </main>

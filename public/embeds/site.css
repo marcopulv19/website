@@ -226,6 +226,7 @@ a {
 .card-linkedin { --brand-color: #0a66c2; --brand-bg: #e6f0f9; }
 .card-github { --brand-color: #24292e; --brand-bg: #f6f8fa; }
 .card-docker { --brand-color: #2496ed; --brand-bg: #e9f4fd; }
+.card-cv { --brand-color: var(--link); --brand-bg: #edf0e7; }
 .card-instagram { --brand-color: #e1306c; --brand-bg: #fceaf0; }
 .card-strava { --brand-color: #fc4c02; --brand-bg: #ffede5; }
 .card-soundcloud { --brand-color: #ff5500; --brand-bg: #ffeee5; }
