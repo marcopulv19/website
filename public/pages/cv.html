@@ -61,7 +61,7 @@
       }
 
       .resume-layout {
-        max-width: 1170px;
+        max-width: 720px;
         margin: 0 auto;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -197,6 +197,32 @@
 
       summary.section-heading::-webkit-details-marker {
         display: none;
+      }
+
+      .panel-content {
+        display: grid;
+        grid-template-rows: 1fr;
+        opacity: 1;
+        transition: grid-template-rows 220ms ease, opacity 180ms ease;
+      }
+
+      .panel:not([open]) > .panel-content {
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition: grid-template-rows 220ms ease, opacity 180ms ease, visibility 0s linear 220ms;
+      }
+
+      .panel-content-inner {
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .panel-content,
+        .panel:not([open]) > .panel-content {
+          transition: none;
+        }
       }
 
       summary.section-heading::after {
@@ -347,7 +373,7 @@
       }
 
       .content > .panel + .panel {
-        margin-top: 0.8rem;
+        margin-top: 1.4rem;
       }
 
       .panel:last-child {
@@ -580,6 +606,16 @@
           display: block !important;
         }
 
+        .panel-content {
+          display: block !important;
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .panel-content-inner {
+          overflow: visible;
+        }
+
         details:not([open]) > summary.section-heading {
           margin-bottom: 0.5rem;
         }
@@ -605,7 +641,7 @@
         </section>
 
         <header class="resume-intro">
-          <h1>Marco Pulvirenti</h1>
+          <h1>MARCO PULVIRENTI</h1>
           <h2>Automation Engineer</h2>
         </header>
 
@@ -662,6 +698,8 @@
               <h3>EMPLOYMENTS</h3>
             </summary>
 
+            <div class="panel-content">
+              <div class="panel-content-inner">
             <article class="entry">
               <div class="entry-header">
                 <span class="year">2026–Present</span>
@@ -724,6 +762,8 @@
                 <li>Computer Technician — Freelance</li>
               </ul>
             </article>
+              </div>
+            </div>
           </details>
 
           <details class="panel" open>
@@ -732,6 +772,8 @@
               <h3>EDUCATION</h3>
             </summary>
 
+            <div class="panel-content">
+              <div class="panel-content-inner">
             <article class="entry">
               <div class="entry-header">
                 <span class="year">2018–Present</span>
@@ -751,6 +793,8 @@
               </div>
               <p>Thesis: <a href="/assets/mass-society-and-technological-innovations.ppsx" target="_blank" rel="noreferrer">Mass Society and Technological Innovations</a>.</p>
             </article>
+              </div>
+            </div>
           </details>
 
           <details class="panel" open>
@@ -759,6 +803,8 @@
               <h3>CERTIFICATIONS</h3>
             </summary>
 
+            <div class="panel-content">
+              <div class="panel-content-inner">
             <ul class="certification-list">
               <li><strong>2026 —</strong> Rockwell ControlLogix (24 hours).</li>
               <li><strong>2025 —</strong> PLC Programming with CODESYS.</li>
@@ -766,6 +812,8 @@
               <li><strong>2021 —</strong> <a href="/assets/java-full-stack-developer.pdf" target="_blank" rel="noreferrer">Java Full Stack Developer Course — Skill Factory</a>.</li>
               <li><strong>2021 —</strong> <a href="/assets/cybersecurity-academy.pdf" target="_blank" rel="noreferrer">Cybersecurity Academy — CyberCamp</a>.</li>
             </ul>
+              </div>
+            </div>
           </details>
         </main>
       </div>
