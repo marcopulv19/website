@@ -306,42 +306,12 @@
         white-space: nowrap;
       }
 
-      .chip-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .entry > ul > li > .chip-list {
-        display: inline-flex;
-        vertical-align: middle;
-        margin-left: 0.4rem;
-      }
-
       .technology-groups {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 0.65rem 1rem;
         margin: 0.4rem 0 0.2rem;
       }
 
-      .technology-group-label {
-        display: block;
-        margin-bottom: 0.25rem;
-        color: var(--muted);
-        font-size: 1.15rem;
-        font-weight: 700;
-      }
-
-      .chip-list span {
-        display: inline-block;
-        background: transparent;
-        border: 1px solid rgba(65, 68, 58, 0.12);
-        color: var(--text);
-        padding: 0.1rem 0.35rem;
-        border-radius: 4px;
-        font-size: 1.33rem;
-        line-height: 1.5;
+      .technology-groups > li {
+        margin-bottom: 0.2rem;
       }
 
       .skill-block {
@@ -463,12 +433,19 @@
         grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
         gap: 0.05rem 1rem;
         padding-left: 1.6rem;
+        margin-top: 0.6rem;
       }
 
       .other-experience-list li {
         margin: 0;
         color: #5f5a55;
         font-size: 1.2rem;
+      }
+
+      .other-experience-list li.other-experience-featured {
+        grid-column: 1 / -1;
+        margin-bottom: 0.45rem;
+        font-size: 1.33rem;
       }
 
       .certification-list {
@@ -618,43 +595,14 @@
                 <li><strong>Machines:</strong> <a href="https://imagroup.com/machines/isolator-system/" target="_blank" rel="noreferrer">Isolators</a>, <a href="https://imagroup.com/machines/flexible-loading-systems/" target="_blank" rel="noreferrer">Flexible Loading Systems</a>, <a href="https://imagroup.com/machines/alu-series/" target="_blank" rel="noreferrer">ALU</a>, <a href="https://imagroup.com/machines/cip-sip/" target="_blank" rel="noreferrer">CIP-SIP</a>, <a href="https://imagroup.com/machines/smart-series/" target="_blank" rel="noreferrer">Smart</a>, and <a href="https://imagroup.com/machines/flexifill-series/" target="_blank" rel="noreferrer">Flexifill</a>.</li>
                 <li><strong>Hardware:</strong> Siemens S7-300, S7-1500; B&amp;R X20; Allen-Bradley ControlLogix 5580; myPNOZ.</li>
                 <li><strong>Software:</strong>
-                  <div class="technology-groups">
-                    <div>
-                      <span class="technology-group-label">Automation &amp; Control</span>
-                      <div class="chip-list">
-                        <span>TIA Portal 12, 14, 15, 17, 20</span>
-                        <span>STEP7</span>
-                        <span>Studio 5000 Logix Designer 32, 34, 36</span>
-                        <span>B&amp;R Automation Studio 4.5, 4.9</span>
-                        <span>CODESYS 3.5</span>
-                      </div>
-                    </div>
-                    <div>
-                      <span class="technology-group-label">Engineering &amp; IT Tools</span>
-                      <div class="chip-list">
-                        <span>UltraEdit, StarTeam, WinMerge</span>
-                        <span>Nmap, Wireshark</span>
-                        <span>UltraVNC</span>
-                        <span>VMware Workstation</span>
-                        <span>Mermaid, draw.io</span>
-                        <span>Secomea GateManager</span>
-                      </div>
-                    </div>
-                    <div>
-                      <span class="technology-group-label">Microsoft &amp; Enterprise</span>
-                      <div class="chip-list">
-                        <span>Outlook, Calendar, Teams, To Do, Loop</span>
-                        <span>OneNote, Word, Excel, Whiteboard</span>
-                        <span>PowerToys, PowerShell</span>
-                        <span>Copilot</span>
-                        <span>SharePoint, OneDrive</span>
-                        <span>PLM Enterprise</span>
-                      </div>
-                    </div>
-                  </div>
+                  <ul class="technology-groups">
+                    <li><strong>Automation &amp; Control:</strong> TIA Portal, STEP 7, Studio 5000, B&amp;R Automation Studio, CODESYS.</li>
+                    <li><strong>Engineering &amp; IT Tools:</strong> UltraEdit, StarTeam, WinMerge, Nmap, Wireshark, UltraVNC, VMware Workstation, Mermaid, draw.io, Secomea GateManager.</li>
+                    <li><strong>Microsoft &amp; Enterprise:</strong> Outlook, Calendar, Teams, To Do, Loop, OneNote, Word, Excel, Whiteboard, PowerToys, PowerShell, Copilot, SharePoint, OneDrive, PLM Enterprise.</li>
+                  </ul>
                 </li>
                 <li><strong>Methodologies:</strong> 5S, PARA, CODE, GTD, 6W1H, Progressive Summarization.</li>
-                <li><strong>Technologies:</strong> Mealy Machines, HFSM, BSEND/BRCV, 3WH.</li>
+                <li><strong>Technologies:</strong> Mealy Machines, HFSM, M2M, 3WH.</li>
                 <li><strong>Customers:</strong> Lonza, Pfizer, Ipsen, Libbs, NextPharma, Sanofi, Blau, Curia, Deva, Jeanmarie, Polfa, Uniao, Valdepharm, American Regent, Patheon, Jubilant, ACS Dobfar, Celltechna, Organon, Zoetis, Thermo Fisher, AstraZeneca, BSP, Daewoong, Merck.</li>
               </ul>
             </article>
@@ -678,28 +626,14 @@
               </ul>
             </article>
 
-            <article class="entry">
-              <div class="entry-header">
-                <span class="year">2023</span>
-                <h4>Automation Operator, "Laundromat" (Gaeta)</h4>
-              </div>
-              <p>Operating and maintaining automated systems in the largest laundry plant in the province.</p>
-            </article>
-
-            <article class="entry">
-              <div class="entry-header">
-                <span class="year">2016-2018</span>
-                <h4>Cadet Engineer, "Corsica Ferries"</h4>
-              </div>
-              <p>Maintaining marine engines and auxiliary systems through monitoring, preventive maintenance, and repairs. Supported critical maneuvers, operated marine automation systems, and participated in safety drills.</p>
-            </article>
-
             <article class="entry other-experiences">
               <div class="entry-header">
                 <span class="year">2014-2024</span>
-                <h4>Other Employments</h4>
+                <h4>Previous Employments</h4>
               </div>
               <ul class="other-experience-list">
+                <li class="other-experience-featured"><strong>2023 — Automation Operator, "Laundromat" (Gaeta):</strong> Operating and maintaining automated systems in the largest laundry plant in the province.</li>
+                <li class="other-experience-featured"><strong>2016-2018 — Cadet Engineer, "Corsica Ferries":</strong> Maintaining marine engines and auxiliary systems through monitoring, preventive maintenance, and repairs. Supported critical maneuvers, operated marine automation systems, and participated in safety drills.</li>
                 <li>Functional Fitness Trainer, "Medical Postural Gym" (Formia)</li>
                 <li>Waiter, "Rendez Vous" (Gaeta)</li>
                 <li>Crew Member, "McDonald’s" (Formia)</li>
