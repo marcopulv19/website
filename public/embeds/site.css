@@ -39,7 +39,8 @@ a {
 
 /* --- Action Banner --- */
 .email-banner,
-.home-banner {
+.home-banner,
+.cv-banner {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -53,18 +54,21 @@ a {
 }
 
 .email-banner[hidden],
-.home-banner[hidden] {
+.home-banner[hidden],
+.cv-banner[hidden] {
   display: none;
 }
 
 .email-banner:hover,
-.home-banner:hover {
+.home-banner:hover,
+.cv-banner:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(86, 102, 70, .3);
 }
 
 .email-banner svg.email-icon,
-.home-banner svg.home-icon {
+.home-banner svg.home-icon,
+.cv-banner svg.cv-icon {
   width: 22px;
   height: 22px;
   min-width: 22px;
@@ -74,7 +78,8 @@ a {
 }
 
 .email-text,
-.home-text {
+.home-text,
+.cv-text {
   font-size: .95rem;
   font-weight: 600;
   letter-spacing: .02em;
@@ -226,7 +231,6 @@ a {
 .card-linkedin { --brand-color: #0a66c2; --brand-bg: #e6f0f9; }
 .card-github { --brand-color: #24292e; --brand-bg: #f6f8fa; }
 .card-docker { --brand-color: #2496ed; --brand-bg: #e9f4fd; }
-.card-cv { --brand-color: var(--link); --brand-bg: #edf0e7; }
 .card-instagram { --brand-color: #e1306c; --brand-bg: #fceaf0; }
 .card-strava { --brand-color: #fc4c02; --brand-bg: #ffede5; }
 .card-soundcloud { --brand-color: #ff5500; --brand-bg: #ffeee5; }
