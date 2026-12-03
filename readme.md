@@ -8,7 +8,8 @@ Minimal static profile site: plain HTML, CSS, and JavaScript served by Nginx in 
 - `public/embeds/` — the shared stylesheet, site icon, and portrait.
 - `public/assets/` — supporting documents linked from the resume.
 - `public/pages/cv.html` — CV page, available at `/cv`.
-- `/linkedin` — permanent redirect to Marco Pulvirenti's LinkedIn profile.
+- `/linkedin`, `/github`, `/dockerhub`, `/instagram`, `/strava`, and `/soundcloud`
+  — permanent redirects to the corresponding social profiles.
 - `status.sh` — sets or checks online/maintenance state.
 - `deploy/nginx.conf`, `deploy/dockerfile`, `deploy/docker-compose.yml` — HTTPS server and deployment configuration.
 - `deploy/fullchain.pem`, `deploy/privkey.pem` — domain TLS certificate and private key.
